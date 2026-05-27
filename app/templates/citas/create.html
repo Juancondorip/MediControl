@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Nueva Cita{% endblock %}
+
+{% block content %}
+<form method="POST">
+    <div class="mb-3">
+        <label for="fecha" class="form-label">Fecha</label>
+        <input type="date" class="form-control" id="fecha" name="fecha" required>
+    </div>
+    <div class="mb-3">
+        <label for="hora" class="form-label">Hora</label>
+        <input type="time" class="form-control" id="hora" name="hora" required>
+    </div>
+    <div class="mb-3">
+        <label for="medico_id" class="form-label">Médico</label>
+        <select class="form-select" id="medico_id" name="medico_id" required>
+            <option value="">Seleccione un médico</option>
+            {% for medico in medicos %}
+            <option value="{{ medico.id }}">{{ medico.nombre }} - {{ medico.especialidad }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="paciente_id" class="form-label">Paciente</label>
+        <select class="form-select" id="paciente_id" name="paciente_id" required>
+            <option value="">Seleccione un paciente</option>
+            {% for paciente in pacientes %}
+            <option value="{{ paciente.id }}">{{ paciente.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('bp_citas.index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

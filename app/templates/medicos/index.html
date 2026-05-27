@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Listado de Médicos{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('bp_medicos.create') }}" class="btn btn-primary">Nuevo Médico</a>
+</div>
+
+{% if medicos %}
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Especialidad</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for medico in medicos %}
+        <tr>
+            <td>{{ medico.id }}</td>
+            <td>{{ medico.nombre }}</td>
+            <td>{{ medico.especialidad }}</td>
+            <td>
+                <a href="{{ url_for('bp_medicos.edit', id=medico.id) }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{{ url_for('bp_medicos.delete', id=medico.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar médico?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay médicos registrados.</p>
+{% endif %}
+{% endblock %}

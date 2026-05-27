@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Listado de Citas{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('bp_citas.create') }}" class="btn btn-primary">Nueva Cita</a>
+</div>
+
+{% if citas %}
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Médico</th>
+            <th>Paciente</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cita in citas %}
+        <tr>
+            <td>{{ cita.id }}</td>
+            <td>{{ cita.fecha }}</td>
+            <td>{{ cita.hora }}</td>
+            <td>{{ cita.medico.nombre }}</td>
+            <td>{{ cita.paciente.nombre }}</td>
+            <td>
+                <a href="{{ url_for('bp_citas.edit', id=cita.id) }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{{ url_for('bp_citas.delete', id=cita.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar cita?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay citas registradas.</p>
+{% endif %}
+{% endblock %}

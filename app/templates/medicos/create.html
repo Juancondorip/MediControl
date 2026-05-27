@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Nuevo Médico{% endblock %}
+
+{% block content %}
+<form method="POST">
+    <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre Completo</label>
+        <input type="text" class="form-control" id="nombre" name="nombre" required>
+    </div>
+    <div class="mb-3">
+        <label for="especialidad" class="form-label">Especialidad</label>
+        <input type="text" class="form-control" id="especialidad" name="especialidad" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('bp_medicos.index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

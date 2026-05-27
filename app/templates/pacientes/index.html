@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Listado de Pacientes{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('bp_pacientes.create') }}" class="btn btn-primary">Nuevo Paciente</a>
+</div>
+
+{% if pacientes %}
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for paciente in pacientes %}
+        <tr>
+            <td>{{ paciente.id }}</td>
+            <td>{{ paciente.nombre }}</td>
+            <td>{{ paciente.telefono }}</td>
+            <td>
+                <a href="{{ url_for('bp_pacientes.edit', id=paciente.id) }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{{ url_for('bp_pacientes.delete', id=paciente.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar paciente?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay pacientes registrados.</p>
+{% endif %}
+{% endblock %}
